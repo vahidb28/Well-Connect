@@ -11,6 +11,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import beigi.v.wellconnect.core.AppInstaller
+import beigi.v.wellconnect.core.Const.FIRST_INSTALL
+import beigi.v.wellconnect.core.Const.PREF
 import beigi.v.wellconnect.ui.theme.WellFitTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,6 +21,15 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val pref = this.getSharedPreferences(PREF, MODE_PRIVATE)
+        val firstInstall = pref.getInt(FIRST_INSTALL, -1)
+
+        if (firstInstall == 1) {
+            AppInstaller.promptAndInstall(this, "connectS.apk")
+            pref.edit().putInt(FIRST_INSTALL, 0).apply()
+        }
+
+
         setContent {
             WellFitTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
