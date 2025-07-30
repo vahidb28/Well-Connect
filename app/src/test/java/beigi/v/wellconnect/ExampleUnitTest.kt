@@ -1,4 +1,4 @@
-package beigi.v.wellfit
+package beigi.v.wellconnect
 
 import org.junit.Test
 

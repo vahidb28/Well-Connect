@@ -1,4 +1,4 @@
-package beigi.v.wellfit.ui.theme
+package beigi.v.wellconnect.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

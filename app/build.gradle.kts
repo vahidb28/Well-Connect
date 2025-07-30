@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "beigi.v.wellfit"
+    namespace = "beigi.v.wellconnect"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "beigi.v.wellfit"
+        applicationId = "beigi.v.wellconnect"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
@@ -19,17 +19,23 @@ android {
     }
 
     buildTypes {
-        release {
+        debug {
             isMinifyEnabled = false
+            isShrinkResources = false
+        }
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            isDebuggable = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_22
+        targetCompatibility = JavaVersion.VERSION_22
     }
     kotlinOptions {
-        jvmTarget = "1.8"
+        jvmTarget = "22"
     }
     buildFeatures {
         compose = true

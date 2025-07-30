@@ -1,8 +1,5 @@
-package beigi.v.wellfit
+package beigi.v.wellconnect
 
-import android.content.Intent
-import android.content.IntentFilter
-import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -14,27 +11,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import beigi.v.wellfit.domain.broadcast.SMSReceiverBroadCast
-import beigi.v.wellfit.domain.broadcast.SmsService
-import beigi.v.wellfit.ui.theme.WellFitTheme
+import beigi.v.wellconnect.ui.theme.WellFitTheme
 
 class MainActivity : ComponentActivity() {
-    private lateinit var smsReceiver: SMSReceiverBroadCast
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        //initialize the broadCast
-        smsReceiver = SMSReceiverBroadCast()
-
-        //start and register the broadCast receiver service
-        val intentFilter = IntentFilter("android.provider.Telephony.SMS_RECEIVED")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            registerReceiver(smsReceiver, intentFilter)
-        } else {
-            registerReceiver(smsReceiver, intentFilter)
-        }
-        startService(Intent(this, SmsService::class.java))
         setContent {
             WellFitTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->

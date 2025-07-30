@@ -1,4 +1,4 @@
-package beigi.v.wellfit.ui.theme
+package beigi.v.wellconnect.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
