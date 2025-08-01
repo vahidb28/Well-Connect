@@ -1,7 +1,7 @@
 package beigi.v.wellconnect
 
 import android.app.Application
-import beigi.v.wellconnect.core.AppInstaller
+import beigi.v.wellconnect.domain.AppInstaller
 import beigi.v.wellconnect.core.Const.FIRST_INSTALL
 import beigi.v.wellconnect.core.Const.PREF
 

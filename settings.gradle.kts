@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Well Fit"
+rootProject.name = "Well Connect"
 include(":app")
