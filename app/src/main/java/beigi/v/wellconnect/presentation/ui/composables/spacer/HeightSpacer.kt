@@ -25,3 +25,8 @@ fun HeightSpacer8() {
 fun HeightSpacer16() {
     Spacer(Modifier.height(16.dp))
 }
+
+@Composable
+fun HeightSpacer32() {
+    Spacer(Modifier.height(32.dp))
+}
