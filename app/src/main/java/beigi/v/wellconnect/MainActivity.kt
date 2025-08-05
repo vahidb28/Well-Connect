@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.navigation.compose.rememberNavController
 import beigi.v.wellconnect.core.Const.APK_FILE_NAME
 import beigi.v.wellconnect.core.Const.FIRST_INSTALL
 import beigi.v.wellconnect.core.Const.LOG_TAG

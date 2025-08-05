@@ -1,6 +1,8 @@
 package beigi.v.wellconnect.presentation.screens
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -11,7 +13,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import beigi.v.wellconnect.core.navigation.DestinationRouts
 import beigi.v.wellconnect.core.navigation.SecondNavGraph
@@ -49,8 +50,11 @@ fun RootScreen() {
                     label = { Text(APP_NAME, fontSize = 18.sp, color = Primary) },
                     selected = false,
                     onClick = {
-                        navController.navigate(DestinationRouts.Main.route) {
-                            launchSingleTop = true
+                        scope.launch {
+                            navController.navigate(DestinationRouts.Main.route) {
+                                launchSingleTop = true
+                            }
+                            drawerState.close()
                         }
                     },
                     shape = RoundedCornerShape(15.dp),
@@ -68,8 +72,11 @@ fun RootScreen() {
                     label = { Text(SETTINGS, fontSize = 18.sp, color = Primary) },
                     selected = false,
                     onClick = {
-                        navController.navigate(DestinationRouts.Settings.route) {
-                            launchSingleTop = true
+                        scope.launch {
+                            navController.navigate(DestinationRouts.Settings.route) {
+                                launchSingleTop = true
+                            }
+                            drawerState.close()
                         }
                     },
                     shape = RoundedCornerShape(15.dp),
@@ -112,16 +119,5 @@ fun RootScreen() {
         }) {
             SecondNavGraph(navController)
         }
-    }
-}
-
-@Composable
-fun MainScreen(navController: NavController) {
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text("Main Screen", fontSize = 32.sp, color = Primary)
     }
 }
