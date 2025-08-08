@@ -31,8 +31,4 @@ fun TimerScreen(timerVM: TimerViewModel = viewModel()) {
             textAlign = TextAlign.Center
         )
     }
-
-    LaunchedEffect(Unit) {
-        timerVM.startTimer()
-    }
 }

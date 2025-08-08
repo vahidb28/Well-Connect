@@ -14,6 +14,9 @@ import beigi.v.wellconnect.presentation.ui.composables.VpnFlashIcon
 import beigi.v.wellconnect.presentation.ui.composables.shadows.VpnFirstShadow
 import beigi.v.wellconnect.presentation.ui.composables.shadows.VpnSecondShadow
 import beigi.v.wellconnect.presentation.ui.composables.spacer.HeightSpacer8
+import beigi.v.wellconnect.presentation.ui.theme.ButtonText.CONNECTING
+import beigi.v.wellconnect.presentation.ui.theme.ButtonText.TAP_TO_CONNECT
+import beigi.v.wellconnect.presentation.ui.theme.ButtonText.TAP_TO_DISCONNECT
 import beigi.v.wellconnect.presentation.ui.theme.DisconnectedGray
 import beigi.v.wellconnect.presentation.ui.theme.Primary
 import beigi.v.wellconnect.presentation.ui.theme.Secondary
@@ -62,7 +65,7 @@ fun DisconnectedCard(onClick: () -> Unit) {
         ) {
             VpnFlashIcon()
             HeightSpacer8()
-            VpnButtonText("Tap to Connect")
+            VpnButtonText(TAP_TO_CONNECT)
         }
     }
 }
@@ -86,7 +89,7 @@ fun ConnectedCard(onClick: () -> Unit) {
         ) {
             VpnFlashIcon()
             HeightSpacer8()
-            VpnButtonText("Tap to Disconnect")
+            VpnButtonText(TAP_TO_DISCONNECT)
         }
     }
 }
@@ -110,7 +113,7 @@ fun PendingCard(onClick: () -> Unit) {
         ) {
             VpnFlashIcon()
             HeightSpacer8()
-            VpnButtonText("Tap to Cancel Connecting")
+            VpnButtonText(CONNECTING)
         }
     }
 }

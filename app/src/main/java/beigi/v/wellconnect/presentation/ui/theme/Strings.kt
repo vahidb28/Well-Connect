@@ -6,4 +6,7 @@ object BaseTexts {
 
 object ButtonText {
     const val SETTINGS = "settings"
+    const val TAP_TO_CONNECT="برای اتصال ضربه بزنید"
+    const val TAP_TO_DISCONNECT="برای قطع اتصال ضربه بزنید"
+    const val CONNECTING="در حال اتصال"
 }
