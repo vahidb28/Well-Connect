@@ -1,5 +1,6 @@
 package beigi.v.wellconnect.presentation.ui.composables.buttons
 
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
@@ -7,6 +8,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import beigi.v.wellconnect.data.model.ConnectionStatus
 import beigi.v.wellconnect.presentation.ui.composables.VpnButtonText
@@ -22,15 +24,25 @@ import beigi.v.wellconnect.presentation.ui.theme.Primary
 import beigi.v.wellconnect.presentation.ui.theme.Secondary
 
 @Composable
-fun VpnPrimaryButton(connectionStatus: ConnectionStatus, onDisconnectClick: () -> Unit, onConnectClick: () -> Unit) {
-
-    Box(modifier = Modifier.size(260.dp), contentAlignment = Alignment.Center) {
+fun VpnPrimaryButton(
+    connectionStatus: ConnectionStatus,
+    onDisconnectClick: () -> Unit,
+    onConnectClick: () -> Unit,
+    onLongPress: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .size(260.dp), contentAlignment = Alignment.Center
+    ) {
         VpnSecondShadow()
         VpnFirstShadow()
 
         when (connectionStatus) {
             ConnectionStatus.DISCONNECTED -> {
-                DisconnectedCard { onConnectClick() }
+                DisconnectedCard(
+                    onClick = { onConnectClick() },
+                    onLongClick = { onLongPress() })
             }
 
             ConnectionStatus.CONNECTED -> {
@@ -47,19 +59,26 @@ fun VpnPrimaryButton(connectionStatus: ConnectionStatus, onDisconnectClick: () -
 }
 
 @Composable
-fun DisconnectedCard(onClick: () -> Unit) {
+fun DisconnectedCard(onClick: () -> Unit, onLongClick: () -> Unit) {
     Card(
-        onClick = onClick,
+        onClick = {},
         colors = CardDefaults.cardColors(
             containerColor = DisconnectedGray
         ),
         shape = CircleShape,
-        modifier = Modifier.size(200.dp)
+        modifier = Modifier
+            .size(200.dp)
     ) {
         Column(
             modifier = Modifier
                 .padding(8.dp)
-                .fillMaxSize(),
+                .fillMaxSize()
+                .pointerInput(Unit) {
+                    detectTapGestures(
+                        onLongPress = { onLongClick() },
+                        onTap = { onClick() }
+                    )
+                },
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
